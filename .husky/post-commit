@@ -1,0 +1,8 @@
+#!/bin/bash
+# Reinicia el servicio después de cada commit (requiere sudoers configurado)
+# Para configurar sudoers: sudo visudo
+# Agregar: usuario ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart claude-telegram-bot
+
+if sudo -n systemctl restart claude-telegram-bot 2>/dev/null; then
+  echo "Servicio reiniciado."
+fi
